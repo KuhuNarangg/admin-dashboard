@@ -127,14 +127,40 @@ const Login = () => {
             </motion.div>
 
             {/* Right Side - Form */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-                className="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-16 bg-[#FAF9F8]"
-            >
-                <div className="w-full max-w-md">
-                    {/* Logo Placeholder (Mobile/Desktop) */}
+            <div className="w-full lg:w-1/2 relative flex items-center justify-center p-8 lg:p-16 bg-[#FAF9F8] overflow-hidden">
+                {/* Animated Background Blobs */}
+                <motion.div
+                    animate={{
+                        scale: [1, 1.2, 1],
+                        rotate: [0, 90, 0],
+                    }}
+                    transition={{
+                        duration: 20,
+                        repeat: Infinity,
+                        ease: "linear"
+                    }}
+                    className="absolute -top-20 -right-20 w-96 h-96 bg-[#D7CCC8]/30 rounded-full blur-3xl"
+                />
+                <motion.div
+                    animate={{
+                        scale: [1, 1.5, 1],
+                        rotate: [0, -90, 0],
+                    }}
+                    transition={{
+                        duration: 15,
+                        repeat: Infinity,
+                        ease: "linear"
+                    }}
+                    className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#3E2723]/10 rounded-full blur-3xl"
+                />
+
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8 }}
+                    className="w-full max-w-md relative z-10 bg-white/60 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-white/50"
+                >
+                    {/* Logo Placeholder (Mobile Only) */}
                     <div className="flex justify-center mb-8 lg:hidden">
                         <div className="w-16 h-16 bg-[#3E2723] rounded-2xl flex items-center justify-center shadow-lg transform rotate-3">
                             <Briefcase className="w-8 h-8 text-[#FAF9F8]" />
@@ -167,7 +193,7 @@ const Login = () => {
                         )}
                     </AnimatePresence>
 
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-6">
                         <AnimatePresence mode="popLayout">
                             {!isLogin && (
                                 <motion.div
@@ -176,54 +202,72 @@ const Login = () => {
                                     exit={{ opacity: 0, height: 0 }}
                                     className="overflow-hidden"
                                 >
-                                    <label className="block text-sm font-bold text-[#3E2723] mb-2">Full Name</label>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        placeholder="John Doe"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        required={!isLogin}
-                                        className="w-full px-5 py-4 bg-white border-2 border-[#D7CCC8]/40 rounded-xl focus:border-[#3E2723] focus:ring-0 text-[#3E2723] transition-colors outline-none"
-                                    />
+                                    <div className="relative mb-1">
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            id="name"
+                                            placeholder=" "
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required={!isLogin}
+                                            className="peer w-full px-5 pt-6 pb-2 bg-white/50 border-2 border-[#D7CCC8]/50 rounded-xl focus:border-[#3E2723] focus:bg-white text-[#3E2723] outline-none transition-all"
+                                        />
+                                        <label
+                                            htmlFor="name"
+                                            className="absolute left-5 top-2 text-xs font-bold text-[#3E2723] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:text-[#3E2723]/60 peer-focus:top-2 peer-focus:text-xs peer-focus:font-bold peer-focus:text-[#3E2723] pointer-events-none"
+                                        >
+                                            Full Name
+                                        </label>
+                                    </div>
                                 </motion.div>
                             )}
                         </AnimatePresence>
 
-                        <div>
-                            <label className="block text-sm font-bold text-[#3E2723] mb-2">Email Address</label>
+                        <div className="relative">
                             <input
                                 type="email"
                                 name="email"
-                                placeholder="name@company.com"
+                                id="email"
+                                placeholder=" "
                                 value={formData.email}
                                 onChange={handleChange}
                                 required
-                                className="w-full px-5 py-4 bg-white border-2 border-[#D7CCC8]/40 rounded-xl focus:border-[#3E2723] focus:ring-0 text-[#3E2723] transition-colors outline-none"
+                                className="peer w-full px-5 pt-6 pb-2 bg-white/50 border-2 border-[#D7CCC8]/50 rounded-xl focus:border-[#3E2723] focus:bg-white text-[#3E2723] outline-none transition-all"
                             />
+                            <label
+                                htmlFor="email"
+                                className="absolute left-5 top-2 text-xs font-bold text-[#3E2723] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:text-[#3E2723]/60 peer-focus:top-2 peer-focus:text-xs peer-focus:font-bold peer-focus:text-[#3E2723] pointer-events-none"
+                            >
+                                Email Address
+                            </label>
                         </div>
 
-                        <div>
-                            <label className="block text-sm font-bold text-[#3E2723] mb-2">Password</label>
-                            <div className="relative">
-                                <input
-                                    type={showPassword ? 'text' : 'password'}
-                                    name="password"
-                                    placeholder="••••••••"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    required
-                                    minLength={6}
-                                    className="w-full px-5 py-4 bg-white border-2 border-[#D7CCC8]/40 rounded-xl focus:border-[#3E2723] focus:ring-0 text-[#3E2723] transition-colors outline-none"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#3E2723]/50 hover:text-[#3E2723]"
-                                >
-                                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                                </button>
-                            </div>
+                        <div className="relative">
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                name="password"
+                                id="password"
+                                placeholder=" "
+                                value={formData.password}
+                                onChange={handleChange}
+                                required
+                                minLength={6}
+                                className="peer w-full px-5 pt-6 pb-2 bg-white/50 border-2 border-[#D7CCC8]/50 rounded-xl focus:border-[#3E2723] focus:bg-white text-[#3E2723] outline-none transition-all"
+                            />
+                            <label
+                                htmlFor="password"
+                                className="absolute left-5 top-2 text-xs font-bold text-[#3E2723] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:text-[#3E2723]/60 peer-focus:top-2 peer-focus:text-xs peer-focus:font-bold peer-focus:text-[#3E2723] pointer-events-none"
+                            >
+                                Password
+                            </label>
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#3E2723]/50 hover:text-[#3E2723]"
+                            >
+                                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                            </button>
                         </div>
 
                         <AnimatePresence mode="popLayout">
@@ -234,18 +278,24 @@ const Login = () => {
                                     exit={{ opacity: 0, height: 0 }}
                                     className="overflow-hidden"
                                 >
-                                    <label className="block text-sm font-bold text-[#3E2723] mb-2">Role</label>
                                     <div className="relative">
                                         <select
                                             name="role"
+                                            id="role"
                                             value={formData.role}
                                             onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-white border-2 border-[#D7CCC8]/40 rounded-xl focus:border-[#3E2723] focus:ring-0 text-[#3E2723] appearance-none cursor-pointer outline-none"
+                                            className="peer w-full px-5 pt-6 pb-2 bg-white/50 border-2 border-[#D7CCC8]/50 rounded-xl focus:border-[#3E2723] focus:bg-white text-[#3E2723] appearance-none cursor-pointer outline-none transition-all"
                                         >
                                             <option value="team_lead">Team Lead</option>
                                             <option value="team_member">Team Member</option>
                                         </select>
-                                        <ArrowRight className="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3E2723]/50 rotate-90" />
+                                        <label
+                                            htmlFor="role"
+                                            className="absolute left-5 top-2 text-xs font-bold text-[#3E2723] pointer-events-none"
+                                        >
+                                            Role
+                                        </label>
+                                        <ArrowRight className="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#3E2723]/50 rotate-90 pointer-events-none" />
                                     </div>
                                 </motion.div>
                             )}
@@ -280,8 +330,8 @@ const Login = () => {
                             </button>
                         </p>
                     </div>
-                </div>
-            </motion.div>
+                </motion.div>
+            </div>
         </div>
     );
 };
